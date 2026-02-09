@@ -12,7 +12,19 @@ def registrar_manutencao():
         equipment_id = request.form.get('equipment_id')
         technician = request.form.get('technician')
         components = request.form.get('components')
-        cost = float(request.form.get('cost') or 0)
+        
+        # TRATAMENTO DE VALORES (Correção de vírgula e erro de digitação):
+        try:
+            cost_input = request.form.get('cost')
+            if cost_input:
+                # Troca vírgula por ponto (padrão brasileiro -> padrão americano)
+                cost = float(cost_input.replace(',', '.'))
+            else:
+                cost = 0.0
+        except ValueError:
+            # Se o aluno digitar letras ou algo inválido, assume custo zero para não travar
+            cost = 0.0
+
         description = request.form.get('description')
         m_type = request.form.get('maintenance_type')
         status = request.form.get('status')

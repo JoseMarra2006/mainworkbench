@@ -27,7 +27,7 @@
                         <td>{{ aluno.id }}</td>
                         <td>{{ aluno.username }}</td>
                         <td>{{ aluno.email }}</td>
-                        <td>{{ aluno.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>{{ aluno.created_at | data_brasil }}</td>
                         <td><span class="badge bg-info">{{ aluno.maintenances|length }}</span></td>
                     </tr>
                     {% endfor %}

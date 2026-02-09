@@ -18,6 +18,10 @@ def login():
         if user and user.check_password(password):
             login_user(user)
             next_page = request.args.get('next')
+            
+            if not next_page or not next_page.startswith('/'):
+                next_page = url_for('main.dashboard')
+            
             return redirect(next_page) if next_page else redirect(url_for('main.dashboard'))
         else:
             flash('Login inválido. Verifique seu usuário e senha.', 'danger')

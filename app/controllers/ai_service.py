@@ -33,7 +33,7 @@ class AIService:
 
         try:
             completion = self.client.chat.completions.create(
-                model="llama3-8b-8192",
+                model="llama-3.3-70b-versatile",
                 messages=[
                     {"role": "system", "content": "Você é um assistente técnico especializado em manutenção preditiva."},
                     {"role": "user", "content": prompt}

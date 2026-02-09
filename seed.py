@@ -1,6 +1,6 @@
 from app import create_app, db
 from app.models.models import User, Equipment, Maintenance
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 app = create_app()
 
@@ -43,7 +43,7 @@ def seed_database():
             cost=45.50, 
             description='Fonte apresentando ruído excessivo na saída.',
             maintenance_type='Corretiva',
-            date=datetime.utcnow() - timedelta(days=30)
+            date=datetime.now(timezone.utc) - timedelta(days=30)
         )
         db.session.add(m1)
         db.session.commit()
