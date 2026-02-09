@@ -1,0 +1,39 @@
+{% extends "common/base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2>Alunos Cadastrados</h2>
+        <p class="text-muted">Lista de todos os alunos que possuem acesso ao sistema.</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome de Usuário</th>
+                        <th>E-mail</th>
+                        <th>Data de Cadastro</th>
+                        <th>Registros de Manutenção</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for aluno in alunos %}
+                    <tr>
+                        <td>{{ aluno.id }}</td>
+                        <td>{{ aluno.username }}</td>
+                        <td>{{ aluno.email }}</td>
+                        <td>{{ aluno.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td><span class="badge bg-info">{{ aluno.maintenances|length }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

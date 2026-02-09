@@ -1,0 +1,70 @@
+{% extends "common/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Registrar Manutenção</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="equipment_id" class="form-label">Equipamento</label>
+                            <select class="form-select" id="equipment_id" name="equipment_id" required>
+                                <option value="">Selecione...</option>
+                                {% for eq in equipments %}
+                                <option value="{{ eq.id }}">{{ eq.name }} ({{ eq.code }}) - Bancada {{ eq.bench_number }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="maintenance_type" class="form-label">Tipo de Manutenção</label>
+                            <select class="form-select" id="maintenance_type" name="maintenance_type" required>
+                                <option value="Preventiva">Preventiva</option>
+                                <option value="Corretiva">Corretiva</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="technician" class="form-label">Técnico Responsável</label>
+                            <input type="text" class="form-control" id="technician" name="technician" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="status" class="form-label">Novo Status do Equipamento</label>
+                            <select class="form-select" id="status" name="status" required>
+                                <option value="Ok">Ok (Operacional)</option>
+                                <option value="Em manutenção">Em manutenção</option>
+                                <option value="Fora de calibração">Fora de calibração</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="components" class="form-label">Componentes Trocados</label>
+                        <textarea class="form-control" id="components" name="components" rows="2" placeholder="Ex: Fusível 2A, Capacitor 100uF..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cost" class="form-label">Custo do Reparo (R$)</label>
+                        <input type="number" step="0.01" class="form-control" id="cost" name="cost" value="0.00">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Descrição do Reparo / Observações</label>
+                        <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Salvar Registro</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

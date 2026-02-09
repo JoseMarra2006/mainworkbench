@@ -1,0 +1,88 @@
+{% extends "common/base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2>Gerenciar Equipamentos</h2>
+    </div>
+    <div class="col-md-4 text-end">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEquipmentModal">
+            <i class="bi bi-plus-circle me-1"></i> Novo Equipamento
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nome</th>
+                        <th>Marca</th>
+                        <th>Bancada</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for eq in equipments %}
+                    <tr>
+                        <td><code>{{ eq.code }}</code></td>
+                        <td>{{ eq.name }}</td>
+                        <td>{{ eq.brand }}</td>
+                        <td>{{ eq.bench_number }}</td>
+                        <td>
+                            <span class="badge {% if eq.status == 'Ok' %}bg-success{% elif eq.status == 'Em manutenção' %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                                {{ eq.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-qr-code"></i></button>
+                            <button class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Adicionar Equipamento -->
+<div class="modal fade" id="addEquipmentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cadastrar Novo Equipamento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nome do Equipamento</label>
+                        <input type="text" class="form-control" id="name" name="name" required placeholder="Ex: Osciloscópio Digital">
+                    </div>
+                    <div class="mb-3">
+                        <label for="brand" class="form-label">Marca</label>
+                        <input type="text" class="form-control" id="brand" name="brand" required placeholder="Ex: Tektronix">
+                    </div>
+                    <div class="mb-3">
+                        <label for="code" class="form-label">Código (QR Code)</label>
+                        <input type="text" class="form-control" id="code" name="code" required placeholder="Ex: OSC-002">
+                    </div>
+                    <div class="mb-3">
+                        <label for="bench_number" class="form-label">Número da Bancada</label>
+                        <input type="number" class="form-control" id="bench_number" name="bench_number" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

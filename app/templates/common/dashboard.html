@@ -1,0 +1,51 @@
+{% extends "common/base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2>Painel de Status das Bancadas</h2>
+        <p class="text-muted">Visão geral da saúde dos equipamentos por bancada.</p>
+    </div>
+</div>
+
+<div class="row">
+    {% for bench_num, eqs in benches.items() %}
+    <div class="col-md-4 col-lg-3">
+        <div class="card bench-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Bancada {{ bench_num }}</span>
+                <span class="badge bg-secondary">{{ eqs|length }} Itens</span>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    {% for eq in eqs %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <div>
+                            <span class="status-indicator {% if eq.status == 'Ok' %}status-ok{% elif eq.status == 'Em manutenção' %}status-manutencao{% else %}status-calibracao{% endif %}"></span>
+                            {{ eq.name }}
+                        </div>
+                        <small class="text-muted">{{ eq.brand }}</small>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Legenda de Status</h5>
+                <div class="d-flex gap-4">
+                    <div><span class="status-indicator status-ok"></span> Operacional (Ok)</div>
+                    <div><span class="status-indicator status-manutencao"></span> Em Manutenção</div>
+                    <div><span class="status-indicator status-calibracao"></span> Fora de Calibração</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

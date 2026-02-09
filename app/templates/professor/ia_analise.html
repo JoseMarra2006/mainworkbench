@@ -1,0 +1,36 @@
+{% extends "common/base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2><i class="bi bi-cpu me-2"></i>Análise Preditiva com IA</h2>
+        <p class="text-muted">Relatório gerado pela IA (Groq/Llama3) com base no histórico de manutenções.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card border-primary">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Relatório de Probabilidade de Falhas</h5>
+            </div>
+            <div class="card-body">
+                <div class="ai-content">
+                    {{ analise|safe }}
+                </div>
+            </div>
+            <div class="card-footer text-muted small">
+                <i class="bi bi-info-circle me-1"></i> Esta análise é baseada em padrões históricos e não substitui a inspeção técnica presencial.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col text-center">
+        <a href="{{ url_for('professor.ia_analise') }}" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-clockwise me-1"></i> Atualizar Análise
+        </a>
+    </div>
+</div>
+{% endblock %}
