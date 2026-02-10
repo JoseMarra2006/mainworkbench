@@ -39,8 +39,13 @@
                             </span>
                         </td>
                         <td>
-                            <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-qr-code"></i></button>
-                            <button class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></button>
+                            <a href="{{ url_for('professor.visualizar_qrcode', eq_id=eq.id) }}" class="btn btn-sm btn-outline-secondary" title="Gerar QR Code">
+                                <i class="bi bi-qr-code"></i>
+                            </a>
+                            <!-- Botão de Editar agora é um link para a rota de edição -->
+                            <a href="{{ url_for('professor.editar_equipamento', id=eq.id) }}" class="btn btn-sm btn-outline-primary" title="Editar Equipamento">
+                                <i class="bi bi-pencil"></i>
+                            </a>
                         </td>
                     </tr>
                     {% endfor %}

@@ -1,0 +1,61 @@
+{% extends "common/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">Etiqueta de Identificação</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title text-primary">{{ equipamento.name }}</h5>
+                <h6 class="text-muted mb-3">{{ equipamento.brand }}</h6>
+                
+                <!-- Imagem do QR Code Gerada em Base64 -->
+                <div class="mb-4">
+                    <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" class="img-fluid border p-2" style="max-width: 250px;">
+                </div>
+
+                <div class="text-start bg-light p-3 rounded">
+                    <p class="mb-1"><strong>Código Patrimônio:</strong> {{ equipamento.code }}</p>
+                    <p class="mb-1"><strong>Bancada:</strong> {{ equipamento.bench_number }}</p>
+                    <!-- Lógica simples de visualização da localização calculada no controller/service -->
+                    <p class="mb-1"><strong>Localização:</strong> Bloco {{ (equipamento.bench_number % 4) + 1 }} - SENAI</p>
+                    <p class="mb-0"><strong>Status:</strong> 
+                        <span class="badge {% if equipamento.status == 'Ok' %}bg-success{% elif equipamento.status == 'Em manutenção' %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                            {{ equipamento.status }}
+                        </span>
+                    </p>
+                </div>
+                
+                <hr>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <button onclick="window.print()" class="btn btn-success">
+                        <i class="bi bi-printer"></i> Imprimir
+                    </button>
+                    <a href="{{ url_for('professor.gerenciar_equipamentos') }}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Voltar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Estilo simples para ocultar elementos desnecessários na hora da impressão -->
+<style>
+    @media print {
+        .navbar, .footer, .btn, .breadcrumb {
+            display: none !important;
+        }
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+        body {
+            background-color: white;
+        }
+    }
+</style>
+{% endblock %}
